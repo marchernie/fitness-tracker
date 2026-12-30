@@ -1,0 +1,9 @@
+{
+	"id": "fitness-tracker",
+	"name": "💪 Fitness Tracker",
+	"version": "1.0.0",
+	"minAppVersion": "1.4.0",
+	"description": "Годовой трекер фитнеса, замеров тела и тренировок в минималистичном стиле с графиками и встроенным плеером Яндекс.Диска.",
+	"author": "marchernie",
+	"isDesktopOnly": false
+}

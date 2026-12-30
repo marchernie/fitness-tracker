@@ -1,0 +1,913 @@
+/* ============================================================
+   Fitness Tracker — Стили плагина (шалфейная палитра #9caf88)
+   Компактная ширина без зазоров у видео и сетка 3 колонки
+   ============================================================ */
+
+.markdown-preview-view:has(.ft-mounted) {
+  --file-margins: 12px 24px !important;
+  padding-top: 8px !important;
+  padding-left: 24px !important;
+  padding-right: 24px !important;
+}
+
+.markdown-preview-view:has(.ft-mounted) .markdown-preview-sizer {
+  max-width: 856px !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+  padding: 6px 0 64px 0 !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 16px !important;
+  min-height: 1150px !important;
+}
+
+.markdown-preview-view:has(.ft-mounted)
+  .markdown-preview-sizer
+  > * {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+}
+
+/* Скрываем сырые списки, пустые обертки Obsidian и дублирующий заголовок сверху */
+.markdown-preview-view:has(.ft-mounted)
+  .markdown-preview-sizer
+  > div:not(.ft-section-host):not(.mod-footer),
+.markdown-preview-view:has(.ft-mounted) .markdown-preview-sizer > .mod-header,
+.markdown-preview-view:has(.ft-mounted)
+  .markdown-preview-sizer
+  > .markdown-preview-pusher {
+  display: none !important;
+}
+
+/* Отступ между верхней сводкой и блоком видео */
+.ft-top-host {
+  margin-bottom: 16px !important;
+}
+
+.ft-section-host {
+  --ft-acc: #9caf88;
+  --ft-acc-strong: #7c9368;
+  --ft-acc-soft: rgba(156, 175, 136, 0.16);
+  --ft-acc-border: rgba(156, 175, 136, 0.55);
+  --ft-terra: #c97a63;
+  --ft-terra-soft: rgba(201, 122, 99, 0.15);
+  --ft-ochre: #c8963e;
+  --ft-slate: #64829c;
+  --ft-text: #273324;
+  --ft-muted: #556650;
+  --ft-card-bg: rgba(255, 255, 255, 0.55);
+
+  font-family: var(--font-interface);
+  color: var(--ft-text);
+  box-sizing: border-box;
+}
+
+.theme-dark .ft-section-host {
+  --ft-text: #e4ebe0;
+  --ft-muted: #a9b8a2;
+  --ft-card-bg: rgba(255, 255, 255, 0.04);
+  --ft-acc-border: rgba(156, 175, 136, 0.42);
+}
+
+.ft-section-host *,
+.ft-section-host *::before,
+.ft-section-host *::after {
+  box-sizing: border-box;
+}
+
+/* ============================================================
+   1. Шапка и 4 карточки целей
+   ============================================================ */
+.ft-top-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+}
+
+.ft-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px 20px;
+  border: 1px solid var(--ft-acc-border);
+  border-radius: 16px;
+  background: var(--ft-card-bg);
+}
+
+.ft-title {
+  font-size: 1.3em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ft-text);
+}
+
+.ft-subtitle {
+  font-size: 0.85em;
+  color: var(--ft-muted);
+  margin-top: 3px;
+}
+
+.ft-fitstars-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  color: #485b44 !important;
+  border: 1px solid #9caf88;
+  font-size: 0.88em;
+  font-weight: 500;
+  text-decoration: none !important;
+  transition:
+    background-color 0.16s ease,
+    color 0.16s ease,
+    border-color 0.16s ease,
+    transform 0.12s ease;
+  cursor: pointer;
+}
+
+.theme-dark .ft-fitstars-btn {
+  background: rgba(255, 255, 255, 0.08);
+  color: #d6e2d0 !important;
+  border-color: rgba(156, 175, 136, 0.65);
+}
+
+.ft-fitstars-btn:hover,
+.ft-fitstars-btn:active {
+  background: #9caf88;
+  color: #ffffff !important;
+  border-color: #9caf88;
+}
+
+.ft-fitstars-btn:active {
+  transform: scale(0.98);
+}
+
+.ft-goals-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ft-goal-card {
+  padding: 14px 16px;
+  border: 1px solid var(--ft-acc-border);
+  border-radius: 16px;
+  background: var(--ft-card-bg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ft-goal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ft-goal-name {
+  font-size: 0.9em;
+  font-weight: 600;
+  color: var(--ft-text);
+  white-space: nowrap;
+}
+
+.ft-badge {
+  font-size: 0.76em;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ft-badge-sage {
+  background: rgba(156, 175, 136, 0.24);
+  color: #485b44;
+}
+
+.theme-dark .ft-badge-sage {
+  color: #c5d6b4;
+}
+
+.ft-badge-terra {
+  background: var(--ft-terra-soft);
+  color: var(--ft-terra);
+}
+
+.ft-badge-empty {
+  background: rgba(156, 175, 136, 0.12);
+  color: var(--ft-muted);
+}
+
+.ft-goal-mid {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+
+.ft-goal-current {
+  font-size: 1.25em;
+  font-weight: 600;
+  color: var(--ft-text);
+  white-space: nowrap;
+}
+
+.ft-goal-target {
+  font-size: 0.82em;
+  color: var(--ft-muted);
+  white-space: nowrap;
+}
+
+.ft-goal-bottom {
+  width: 100%;
+  font-size: 0.8em;
+  color: var(--ft-muted);
+}
+
+.ft-goal-rem {
+  display: block;
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ft-progress-track {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(156, 175, 136, 0.2);
+  overflow: hidden;
+}
+
+.ft-progress-fill {
+  height: 100%;
+  background: #9caf88;
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+/* ============================================================
+   2. Секции (Видео и Графики)
+   ============================================================ */
+.ft-section {
+  width: 100%;
+  padding: 16px 18px;
+  border: 1px solid var(--ft-acc-border);
+  border-radius: 16px;
+  background: var(--ft-card-bg);
+}
+
+.ft-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.ft-section-title {
+  font-size: 0.98em;
+  font-weight: 600;
+  color: var(--ft-text);
+}
+
+.ft-icon-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 30px !important;
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: 0 !important;
+  background: rgba(255, 255, 255, 0.55) !important;
+  border: 1px solid var(--ft-acc-border) !important;
+  border-radius: 999px !important;
+  color: var(--ft-muted) !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease !important;
+}
+
+.theme-dark .ft-icon-btn {
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: var(--ft-muted) !important;
+}
+
+.ft-icon-btn:hover {
+  background: #9caf88 !important;
+  border-color: #9caf88 !important;
+  color: #ffffff !important;
+}
+
+/* Блок видео: без черных полей и без боковых зазоров */
+.ft-video-box {
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--ft-acc-border);
+  background: transparent;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.ft-video-box.is-empty {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.theme-dark .ft-video-box.is-empty {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.ft-video-placeholder {
+  padding: 28px 16px;
+  text-align: center;
+  font-size: 0.86em;
+  color: var(--ft-muted);
+}
+
+.ft-video-player {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: transparent;
+}
+
+.ft-video-iframe {
+  width: 100%;
+  height: 460px;
+  display: block;
+}
+
+/* ============================================================
+   3. Графики (верхняя легенда + SVG + тултип)
+   ============================================================ */
+.ft-legend-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(156, 175, 136, 0.3);
+  font-size: 0.84em;
+  color: var(--ft-text);
+}
+
+.ft-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.ft-legend-swatch {
+  width: 14px;
+  height: 4px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.ft-swatch-weight {
+  background: #9caf88;
+  opacity: 0.65;
+  height: 11px;
+  border-radius: 3px;
+}
+.ft-swatch-chest {
+  background: var(--ft-terra);
+}
+.ft-swatch-waist {
+  background: var(--ft-ochre);
+}
+.ft-swatch-hips {
+  background: var(--ft-slate);
+}
+.ft-swatch-workouts {
+  background: #7c9368;
+}
+.ft-swatch-hours {
+  background: var(--ft-slate);
+}
+
+.ft-chart-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.ft-svg-chart {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.ft-grid-line {
+  stroke: rgba(156, 175, 136, 0.28);
+  stroke-width: 1;
+}
+
+.ft-axis-text {
+  fill: var(--ft-muted);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.ft-axis-caption {
+  fill: var(--ft-muted);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.ft-goal-line-label {
+  fill: var(--ft-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.ft-bar-weight {
+  fill: #9caf88;
+  opacity: 0.42;
+  transition: opacity 0.15s ease;
+}
+.ft-bar-weight:hover {
+  opacity: 0.68;
+}
+.ft-chart-line {
+  fill: none;
+  stroke-width: 2.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ft-line-chest {
+  stroke: var(--ft-terra);
+}
+.ft-line-waist {
+  stroke: var(--ft-ochre);
+}
+.ft-line-hips {
+  stroke: var(--ft-slate);
+}
+.ft-line-workouts {
+  stroke: #7c9368;
+}
+.ft-line-hours {
+  stroke: var(--ft-slate);
+}
+.ft-dot-weight {
+  background: #9caf88;
+}
+.ft-dot-chest {
+  fill: var(--ft-terra);
+  background: var(--ft-terra);
+}
+.ft-dot-waist {
+  fill: var(--ft-ochre);
+  background: var(--ft-ochre);
+}
+.ft-dot-hips {
+  fill: var(--ft-slate);
+  background: var(--ft-slate);
+}
+.ft-dot-workouts {
+  fill: #7c9368;
+  background: #7c9368;
+}
+.ft-dot-hours {
+  fill: var(--ft-slate);
+  background: var(--ft-slate);
+}
+.ft-goal-dashed-line {
+  stroke: var(--ft-terra);
+  stroke-width: 1.6;
+  stroke-dasharray: 5 4;
+}
+.ft-chart-tooltip {
+  position: absolute;
+  z-index: 20;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity 0.14s ease,
+    transform 0.14s ease;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--ft-acc-border);
+  border-radius: 12px;
+  padding: 9px 12px;
+  box-shadow: 0 6px 20px rgba(39, 51, 36, 0.1);
+  min-width: 165px;
+  font-size: 12.5px;
+  color: var(--ft-text);
+}
+.theme-dark .ft-chart-tooltip {
+  background: rgba(34, 38, 33, 0.94);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+.ft-chart-tooltip.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.ft-tt-title {
+  font-weight: 600;
+  margin-bottom: 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(156, 175, 136, 0.28);
+  color: var(--ft-text);
+}
+.ft-tt-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 4px;
+}
+.ft-tt-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.ft-tt-dot.is-dashed {
+  border-radius: 0;
+  height: 0;
+  width: 10px;
+  border-top: 2px dashed var(--ft-terra);
+  background: transparent !important;
+}
+.ft-tt-label {
+  color: var(--ft-muted);
+  margin-right: auto;
+}
+.ft-tt-val {
+  font-weight: 600;
+  color: var(--ft-text);
+}
+/* ============================================================
+4. Карточки 12 месяцев (компактные в сетке 3 колонки)
+============================================================ */
+.ft-month-card {
+  padding: 14px 16px 16px 16px;
+  border: 1px solid var(--ft-acc-border);
+  border-radius: 16px;
+  background: var(--ft-card-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.ft-month-card-current {
+  border-color: #9caf88;
+  box-shadow: 0 0 0 1px rgba(156, 175, 136, 0.35);
+}
+.ft-month-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(156, 175, 136, 0.28);
+}
+.ft-month-name {
+  font-weight: 600;
+  font-size: 1em;
+  color: var(--ft-text);
+  white-space: nowrap;
+}
+.ft-pill {
+  font-size: 0.76em;
+  font-weight: 500;
+  padding: 2px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.ft-pill-sage {
+  background: #9caf88;
+  color: #ffffff;
+}
+.ft-pill-neutral {
+  background: rgba(156, 175, 136, 0.16);
+  color: var(--ft-muted);
+}
+.ft-fields-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.ft-field-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+.ft-field-label-wrap {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.ft-field-label {
+  font-size: 0.85em;
+  color: var(--ft-text);
+  line-height: 1.25;
+}
+.ft-num-input {
+  width: 68px !important;
+  min-width: 68px !important;
+  max-width: 68px !important;
+  flex-shrink: 0;
+  padding: 4px 7px !important;
+  border-radius: 9px !important;
+  border: 1px solid var(--ft-acc-border) !important;
+  background: rgba(255, 255, 255, 0.75) !important;
+  color: var(--ft-text) !important;
+  text-align: right;
+  font-size: 0.86em !important;
+  font-weight: 500;
+}
+.theme-dark .ft-num-input {
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: var(--ft-text) !important;
+}
+.ft-num-input:focus {
+  outline: none;
+  border-color: #9caf88 !important;
+  box-shadow: 0 0 0 2px rgba(156, 175, 136, 0.25);
+}
+/* Блок тренировок внутри карточки месяца */
+.ft-workout-box {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid rgba(156, 175, 136, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ft-workout-summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ft-workout-count {
+  font-size: 0.88em;
+  font-weight: 600;
+  color: var(--ft-text);
+}
+.ft-workout-time {
+  font-size: 0.8em;
+  color: var(--ft-muted);
+}
+/* Раскрывающаяся панель месяцев */
+.ft-collapsible-header {
+  cursor: pointer;
+  user-select: none;
+  margin-bottom: 0;
+}
+
+.ft-collapsible-title-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ft-chevron {
+  font-size: 0.9em;
+  color: var(--ft-muted);
+  width: 14px;
+  display: inline-block;
+  text-align: center;
+}
+
+.ft-mode-toggle-btn {
+  padding: 5px 14px !important;
+  border-radius: 999px !important;
+  border: 1px solid #9caf88 !important;
+  background: rgba(255, 255, 255, 0.85) !important;
+  color: #485b44 !important;
+  font-size: 0.82em !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+  transition:
+    background-color 0.16s ease,
+    color 0.16s ease,
+    border-color 0.16s ease !important;
+}
+
+.theme-dark .ft-mode-toggle-btn {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #d6e2d0 !important;
+  border-color: rgba(156, 175, 136, 0.65) !important;
+}
+
+.ft-mode-toggle-btn:hover {
+  background: #9caf88 !important;
+  color: #ffffff !important;
+  border-color: #9caf88 !important;
+}
+
+.ft-months-body {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Полоса выбора из 12 месяцев */
+.ft-month-tabs {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.ft-month-tab {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 2px !important;
+  padding: 6px 4px !important;
+  height: auto !important;
+  min-height: 0 !important;
+  border-radius: 10px !important;
+  border: 1px solid var(--ft-acc-border) !important;
+  background: rgba(255, 255, 255, 0.45) !important;
+  color: var(--ft-text) !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+  transition: all 0.14s ease !important;
+}
+
+.theme-dark .ft-month-tab {
+  background: rgba(255, 255, 255, 0.04) !important;
+}
+
+.ft-tab-name {
+  font-size: 0.78em;
+  font-weight: 600;
+}
+
+.ft-tab-badge {
+  font-size: 0.7em;
+  color: var(--ft-muted);
+}
+
+.ft-month-tab.is-goal-met .ft-tab-badge {
+  color: #5c734b;
+  font-weight: 700;
+}
+
+.ft-month-tab.is-active {
+  background: #9caf88 !important;
+  border-color: #9caf88 !important;
+  color: #ffffff !important;
+}
+
+.ft-month-tab.is-active .ft-tab-badge {
+  color: #ffffff !important;
+}
+
+/* ============================================================
+5. Модальные окна
+============================================================ */
+.ft-modal-row {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0;
+}
+.ft-modal-input {
+  flex: 1;
+  padding: 7px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--ft-acc-border);
+  background: var(--background-primary);
+  color: var(--text-normal);
+}
+.ft-full-width {
+  width: 100%;
+  margin: 10px 0;
+}
+.ft-modal-select {
+  padding: 7px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--ft-acc-border);
+  background: var(--background-primary);
+  color: var(--text-normal);
+  height: auto !important;
+  min-height: 36px !important;
+}
+.ft-modal-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.ft-chip-btn {
+  padding: 4px 12px !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--ft-acc-border) !important;
+  background: rgba(255, 255, 255, 0.65) !important;
+  color: var(--ft-text) !important;
+  box-shadow: none !important;
+  font-size: 0.82em !important;
+  cursor: pointer !important;
+}
+.ft-chip-btn:hover {
+  background: #9caf88 !important;
+  color: #ffffff !important;
+  border-color: #9caf88 !important;
+}
+.ft-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+.ft-btn-primary {
+  background: #9caf88 !important;
+  border: 1px solid #9caf88 !important;
+  color: #ffffff !important;
+  border-radius: 999px !important;
+  padding: 6px 18px !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+}
+.ft-btn-secondary {
+  background: rgba(255, 255, 255, 0.75) !important;
+  border: 1px solid var(--ft-acc-border) !important;
+  color: var(--ft-text) !important;
+  border-radius: 999px !important;
+  padding: 6px 14px !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+}
+.ft-btn-danger {
+  margin-right: auto;
+  background: rgba(201, 122, 99, 0.14) !important;
+  border: 1px solid rgba(201, 122, 99, 0.45) !important;
+  color: #b8563c !important;
+  border-radius: 999px !important;
+  padding: 6px 14px !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+}
+.ft-modal-hint {
+  font-size: 0.86em;
+  color: var(--text-muted);
+}
+/* ============================================================
+6. Адаптация под планшеты и смартфоны
+============================================================ */
+@media (max-width: 900px) {
+  .ft-month-tabs {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .ft-month-tabs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .markdown-preview-view:has(.ft-mounted) {
+    --file-margins: 12px 16px !important;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+}
+@media (max-width: 560px) {
+  .markdown-preview-view:has(.ft-mounted) {
+    --file-margins: 10px 12px !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+  .markdown-preview-view:has(.ft-mounted) .markdown-preview-sizer {
+    grid-template-columns: 1fr !important;
+  }
+  .ft-goals-grid {
+    grid-template-columns: 1fr;
+  }
+}
