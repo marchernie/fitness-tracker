@@ -783,94 +783,150 @@
 }
 
 /* ============================================================
-5. Модальные окна
-============================================================ */
+   5. Модальные окна
+   ============================================================ */
+.modal:has(.ft-modal) {
+	width: min(92vw, 420px) !important;
+	max-width: 420px !important;
+	height: auto !important;
+	max-height: 85vh !important;
+	margin: auto !important;
+	border-radius: 18px !important;
+	padding: 18px 20px !important;
+	border: 1px solid rgba(156, 175, 136, 0.55) !important;
+}
+
+.ft-modal {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.ft-modal h3 {
+	margin: 0 0 4px 0 !important;
+	font-size: 1.05em !important;
+	padding-right: 28px;
+}
+
 .ft-modal-row {
-  display: flex;
-  gap: 8px;
-  margin: 12px 0;
+	display: flex;
+	gap: 8px;
+	margin: 6px 0;
 }
+
 .ft-modal-input {
-  flex: 1;
-  padding: 7px 11px;
-  border-radius: 10px;
-  border: 1px solid var(--ft-acc-border);
-  background: var(--background-primary);
-  color: var(--text-normal);
+	flex: 1;
+	min-width: 0;
+	padding: 8px 11px;
+	border-radius: 10px;
+	border: 1px solid rgba(156, 175, 136, 0.55);
+	background: var(--background-primary);
+	color: var(--text-normal);
 }
+
 .ft-full-width {
-  width: 100%;
-  margin: 10px 0;
+	width: 100%;
+	margin: 6px 0;
 }
+
 .ft-modal-select {
-  padding: 7px 11px;
-  border-radius: 10px;
-  border: 1px solid var(--ft-acc-border);
-  background: var(--background-primary);
-  color: var(--text-normal);
-  height: auto !important;
-  min-height: 36px !important;
+	padding: 8px 11px;
+	border-radius: 10px;
+	border: 1px solid rgba(156, 175, 136, 0.55);
+	background: var(--background-primary);
+	color: var(--text-normal);
+	height: auto !important;
+	min-height: 38px !important;
 }
+
 .ft-modal-presets {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 14px;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-bottom: 8px;
 }
+
 .ft-chip-btn {
-  padding: 4px 12px !important;
-  border-radius: 999px !important;
-  border: 1px solid var(--ft-acc-border) !important;
-  background: rgba(255, 255, 255, 0.65) !important;
-  color: var(--ft-text) !important;
-  box-shadow: none !important;
-  font-size: 0.82em !important;
-  cursor: pointer !important;
+	padding: 5px 12px !important;
+	border-radius: 999px !important;
+	border: 1px solid rgba(156, 175, 136, 0.55) !important;
+	background: rgba(255, 255, 255, 0.65) !important;
+	color: var(--text-normal) !important;
+	box-shadow: none !important;
+	font-size: 0.82em !important;
+	cursor: pointer !important;
 }
+
 .ft-chip-btn:hover {
-  background: #9caf88 !important;
-  color: #ffffff !important;
-  border-color: #9caf88 !important;
+	background: #9caf88 !important;
+	color: #ffffff !important;
+	border-color: #9caf88 !important;
 }
+
 .ft-modal-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
-  margin-top: 16px;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	align-items: center;
+	gap: 8px;
+	margin-top: 10px;
 }
+
 .ft-btn-primary {
-  background: #9caf88 !important;
-  border: 1px solid #9caf88 !important;
-  color: #ffffff !important;
-  border-radius: 999px !important;
-  padding: 6px 18px !important;
-  font-weight: 600 !important;
-  box-shadow: none !important;
-  cursor: pointer !important;
+	background: #9caf88 !important;
+	border: 1px solid #9caf88 !important;
+	color: #ffffff !important;
+	border-radius: 999px !important;
+	padding: 7px 18px !important;
+	font-weight: 600 !important;
+	box-shadow: none !important;
+	cursor: pointer !important;
 }
+
 .ft-btn-secondary {
-  background: rgba(255, 255, 255, 0.75) !important;
-  border: 1px solid var(--ft-acc-border) !important;
-  color: var(--ft-text) !important;
-  border-radius: 999px !important;
-  padding: 6px 14px !important;
-  box-shadow: none !important;
-  cursor: pointer !important;
+	background: rgba(255, 255, 255, 0.75) !important;
+	border: 1px solid rgba(156, 175, 136, 0.55) !important;
+	color: var(--text-normal) !important;
+	border-radius: 999px !important;
+	padding: 7px 14px !important;
+	box-shadow: none !important;
+	cursor: pointer !important;
 }
+
 .ft-btn-danger {
-  margin-right: auto;
-  background: rgba(201, 122, 99, 0.14) !important;
-  border: 1px solid rgba(201, 122, 99, 0.45) !important;
-  color: #b8563c !important;
-  border-radius: 999px !important;
-  padding: 6px 14px !important;
-  box-shadow: none !important;
-  cursor: pointer !important;
+	margin-right: auto;
+	background: rgba(201, 122, 99, 0.14) !important;
+	border: 1px solid rgba(201, 122, 99, 0.45) !important;
+	color: #b8563c !important;
+	border-radius: 999px !important;
+	padding: 7px 14px !important;
+	box-shadow: none !important;
+	cursor: pointer !important;
 }
+
 .ft-modal-hint {
-  font-size: 0.86em;
-  color: var(--text-muted);
+	font-size: 0.85em;
+	line-height: 1.4;
+	color: var(--text-muted);
+	margin: 0;
 }
+
+@media (max-width: 480px) {
+	.ft-modal-actions .ft-btn-danger {
+		width: 100%;
+		margin-right: 0;
+		order: 3;
+		text-align: center;
+		justify-content: center;
+	}
+	.ft-modal-actions .ft-btn-secondary,
+	.ft-modal-actions .ft-btn-primary {
+		flex: 1 1 auto;
+		justify-content: center;
+		text-align: center;
+	}
+}
+
 /* ============================================================
 6. Адаптация под планшеты и смартфоны
 ============================================================ */
