@@ -7,6 +7,7 @@
   padding-left: 36px !important;
   padding-right: 36px !important;
   overflow-anchor: none !important;
+  -webkit-overflow-scrolling: touch !important;
 }
 
 .markdown-preview-view:has(.ft-mounted) .markdown-preview-sizer {
@@ -18,27 +19,32 @@
   padding-left: 0 !important;
   padding-right: 0 !important;
   box-sizing: border-box !important;
-  display: block !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  min-height: auto !important;
+  height: auto !important;
 }
 
-/* Компактный отступ сверху на телефоне */
+/* Компактный отступ сверху и запас снизу под нижнюю панель iOS */
 .is-mobile .markdown-preview-view:has(.ft-mounted) .markdown-preview-sizer {
   padding-top: 8px !important;
-  padding-bottom: calc(env(safe-area-inset-bottom, 24px) + 88px) !important;
+  padding-bottom: calc(env(safe-area-inset-bottom, 24px) + 110px) !important;
 }
 
-/* Не даем виртуальному скроллеру iOS выгружать секции и ломать высоту */
+/* Жестко запрещаем виртуальную выгрузку секций в WebKit / iOS */
 .markdown-preview-view:has(.ft-mounted) .markdown-preview-sizer > div {
   content-visibility: visible !important;
   contain: none !important;
 }
 
-/* Скрываем только сырые списки/абзацы, оставляя .markdown-preview-pusher для стабильного скролла */
+/* Скрываем все пустые обертки, pusher и заголовок файла — во flex-колонке высота считается строго по живым блокам */
 .markdown-preview-view:has(.ft-mounted)
   .markdown-preview-sizer
-  > div:not(.ft-section-host):not(.mod-header):not(.mod-footer):not(
-    .markdown-preview-pusher
-  ) {
+  > div:not(.ft-section-host):not(.mod-footer),
+.markdown-preview-view:has(.ft-mounted)
+  .markdown-preview-sizer
+  > .markdown-preview-pusher {
   display: none !important;
 }
 
