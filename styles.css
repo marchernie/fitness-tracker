@@ -3,42 +3,43 @@
    ============================================================ */
 
 .markdown-preview-view:has(.ft-mounted) {
-	--file-margins: 24px 36px !important;
-	padding-left: 36px !important;
-	padding-right: 36px !important;
-	overflow-anchor: none !important;
+  --file-margins: 24px 36px !important;
+  padding-left: 36px !important;
+  padding-right: 36px !important;
+  overflow-anchor: none !important;
 }
 
 .markdown-preview-view:has(.ft-mounted) .markdown-preview-sizer {
-	max-width: 980px !important;
-	width: 100% !important;
-	margin: 0 auto !important;
-	padding-top: 24px !important;
-	padding-bottom: 64px !important;
-	padding-left: 0 !important;
-	padding-right: 0 !important;
-	box-sizing: border-box !important;
-	display: block !important;
+  max-width: 980px !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+  padding-top: 24px !important;
+  padding-bottom: 64px !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  box-sizing: border-box !important;
+  display: block !important;
 }
 
-/* Компактный отступ сверху на телефоне — сам .markdown-preview-view уже учитывает панель навигации */
+/* Компактный отступ сверху на телефоне */
 .is-mobile .markdown-preview-view:has(.ft-mounted) .markdown-preview-sizer {
   padding-top: 8px !important;
   padding-bottom: calc(env(safe-area-inset-bottom, 24px) + 88px) !important;
-  min-height: 0 !important;
-  height: auto !important;
 }
 
-/* Скрываем все служебные обертки и pusher, чтобы скролл не улетал в пустой экран вниз */
+/* Не даем виртуальному скроллеру iOS выгружать секции и ломать высоту */
+.markdown-preview-view:has(.ft-mounted) .markdown-preview-sizer > div {
+  content-visibility: visible !important;
+  contain: none !important;
+}
+
+/* Скрываем только сырые списки/абзацы, оставляя .markdown-preview-pusher для стабильного скролла */
 .markdown-preview-view:has(.ft-mounted)
   .markdown-preview-sizer
-  > div:not(.ft-section-host):not(.mod-header):not(.mod-footer),
-.markdown-preview-view:has(.ft-mounted)
-  .markdown-preview-sizer
-  > .markdown-preview-pusher {
+  > div:not(.ft-section-host):not(.mod-header):not(.mod-footer):not(
+    .markdown-preview-pusher
+  ) {
   display: none !important;
-  height: 0 !important;
-  min-height: 0 !important;
 }
 
 .ft-section-host {
