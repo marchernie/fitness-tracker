@@ -1,50 +1,45 @@
 /* ============================================================
    Fitness Tracker — Стили плагина (шалфейная палитра #9caf88)
-   Компактная ширина без зазоров у видео и сетка 3 колонки
    ============================================================ */
 
 .markdown-preview-view:has(.ft-mounted) {
-  --file-margins: 12px 24px !important;
-  padding-top: 8px !important;
-  padding-left: 24px !important;
-  padding-right: 24px !important;
+	--file-margins: 24px 36px !important;
+	padding-left: 36px !important;
+	padding-right: 36px !important;
+	overflow-anchor: none !important;
 }
 
 .markdown-preview-view:has(.ft-mounted) .markdown-preview-sizer {
-  max-width: 856px !important;
-  width: 100% !important;
-  margin: 0 auto !important;
-  padding: 6px 0 64px 0 !important;
-  box-sizing: border-box !important;
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 16px !important;
-  min-height: 1150px !important;
+	max-width: 980px !important;
+	width: 100% !important;
+	margin: 0 auto !important;
+	padding-top: 24px !important;
+	padding-bottom: 64px !important;
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+	box-sizing: border-box !important;
+	display: block !important;
 }
 
-.markdown-preview-view:has(.ft-mounted)
-  .markdown-preview-sizer
-  > * {
-  width: 100% !important;
-  max-width: 100% !important;
-  min-width: 0 !important;
-  margin: 0 !important;
+/* Отступ сверху на телефоне, чтобы заголовок не залезал под статус-бар и кнопки */
+.is-mobile .markdown-preview-view:has(.ft-mounted) .markdown-preview-sizer {
+	padding-top: calc(env(safe-area-inset-top, 24px) + 56px) !important;
+	padding-bottom: calc(env(safe-area-inset-bottom, 24px) + 84px) !important;
 }
 
-/* Скрываем сырые списки, пустые обертки Obsidian и дублирующий заголовок сверху */
-.markdown-preview-view:has(.ft-mounted)
-  .markdown-preview-sizer
-  > div:not(.ft-section-host):not(.mod-footer),
-.markdown-preview-view:has(.ft-mounted) .markdown-preview-sizer > .mod-header,
-.markdown-preview-view:has(.ft-mounted)
-  .markdown-preview-sizer
-  > .markdown-preview-pusher {
-  display: none !important;
+/* Скрываем только сырые списки и абзацы внутри секций, не трогая pusher скроллера */
+.markdown-preview-view:has(.ft-mounted) .markdown-preview-sizer > div:not(.ft-section-host):not(.mod-header):not(.mod-footer):not(.markdown-preview-pusher) {
+	display: none !important;
 }
 
-/* Отступ между верхней сводкой и блоком видео */
+.ft-section-host {
+	display: block !important;
+	width: 100% !important;
+	margin-bottom: 14px !important;
+}
+
 .ft-top-host {
-  margin-bottom: 16px !important;
+	margin-bottom: 14px !important;
 }
 
 .ft-section-host {
