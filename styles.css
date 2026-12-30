@@ -21,15 +21,24 @@
 	display: block !important;
 }
 
-/* Отступ сверху на телефоне, чтобы заголовок не залезал под статус-бар и кнопки */
+/* Компактный отступ сверху на телефоне — сам .markdown-preview-view уже учитывает панель навигации */
 .is-mobile .markdown-preview-view:has(.ft-mounted) .markdown-preview-sizer {
-	padding-top: calc(env(safe-area-inset-top, 24px) + 56px) !important;
-	padding-bottom: calc(env(safe-area-inset-bottom, 24px) + 84px) !important;
+  padding-top: 8px !important;
+  padding-bottom: calc(env(safe-area-inset-bottom, 24px) + 88px) !important;
+  min-height: 0 !important;
+  height: auto !important;
 }
 
-/* Скрываем только сырые списки и абзацы внутри секций, не трогая pusher скроллера */
-.markdown-preview-view:has(.ft-mounted) .markdown-preview-sizer > div:not(.ft-section-host):not(.mod-header):not(.mod-footer):not(.markdown-preview-pusher) {
-	display: none !important;
+/* Скрываем все служебные обертки и pusher, чтобы скролл не улетал в пустой экран вниз */
+.markdown-preview-view:has(.ft-mounted)
+  .markdown-preview-sizer
+  > div:not(.ft-section-host):not(.mod-header):not(.mod-footer),
+.markdown-preview-view:has(.ft-mounted)
+  .markdown-preview-sizer
+  > .markdown-preview-pusher {
+  display: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
 }
 
 .ft-section-host {
